@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS career_quiz_db;
+USE career_quiz_db;
+
+CREATE TABLE IF NOT EXISTS quiz_responses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    q1 VARCHAR(50) NOT NULL,
+    q2 VARCHAR(50) NOT NULL,
+    q3 VARCHAR(50) NOT NULL,
+    recommended_career TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Career Path Quiz</h1>
+    <form id="careerForm">
+        <div class="question">
+            <label>1. What type of work environment do you prefer?</label>
+            <select id="q1" name="q1">
+                <option value="0">Select an option</option>
+                <option value="tech">Fast-paced, innovative</option>
+                <option value="creative">Creative, flexible</option>
+                <option value="stable">Structured, stable</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>2. Which skill do you enjoy using most?</label>
+            <select id="q2" name="q2">
+                <option value="0">Select an option</option>
+                <option value="problem-solving">Problem-solving</option>
+                <option value="creativity">Creativity</option>
+                <option value="communication">Communication</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>3. What motivates you most in a job?</label>
+            <select id="q3" name="q3">
+                <option value="0">Select an option</option>
+                <option value="impact">Making an impact</option>
+                <option value="expression">Creative expression</option>
+                <option value="stability">Job security</option>
+            </select>
+        </div>
+        <button type="button" onclick="submitForm()">Find My Career Path</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        function submitForm() {
+            const form = document.getElementById('careerForm');
+            const resultDiv = document.getElementById('result');
+            const formData = new FormData(form);
+
+            fetch('career_quiz.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    resultDiv.innerHTML = `<strong>Recommended Career:</strong> ${data.career}`;
+                } else {
+                    resultDiv.innerHTML = data.message;
+                }
+                resultDiv.style.display = 'block';
+            })
+            .catch(error => {
+                resultDiv.innerHTML = 'An error occurred. Please try again.';
+                resultDiv.style.display = 'block';
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+version: '3.3'
+
+services:
+  web:
+    image: php:8.1-apache
+    container_name: career_quiz_web
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    networks:
+      - career_quiz_network
+
+  db:
+    image: mysql:8.0
+    container_name: career_quiz_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: career_quiz_db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: 
+    volumes:
+      - ./mysql/career_quiz_schema.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - career_quiz_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: career_quiz_phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_USER: quiz_user
+      PMA_PASSWORD: quiz_password
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    networks:
+      - career_quiz_network
+
+networks:
+  career_quiz_network:
+    driver: bridge
+
+volumes:
+  db_data:
